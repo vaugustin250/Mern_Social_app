@@ -1,0 +1,251 @@
+.stories-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.stories-header {
+  margin-bottom: 20px;
+}
+
+.stories-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.stories-list {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.stories-list::-webkit-scrollbar {
+  height: 8px;
+}
+
+.stories-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.stories-list::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 10px;
+}
+
+.story-item {
+  flex: 0 0 150px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 9 / 16;
+  cursor: pointer;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 3px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.story-item:hover {
+  border-color: #0095f6;
+  box-shadow: 0 2px 8px rgba(0, 149, 246, 0.3);
+  transform: scale(1.05);
+}
+
+.story-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+}
+
+.story-author-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+}
+
+.story-info p {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Story Viewer */
+.story-viewer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.story-container {
+  position: relative;
+  max-width: 400px;
+  width: 90%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 20px;
+  background: black;
+}
+
+.story-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.story-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 15px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  z-index: 10;
+}
+
+.story-author-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+}
+
+.story-author-info {
+  flex: 1;
+}
+
+.story-author-info h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.story-author-info p {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.story-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  color: white;
+  font-size: 14px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  border-radius: 8px;
+  margin: 0;
+  z-index: 10;
+}
+
+.story-nav {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.nav-btn {
+  pointer-events: all;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  color: white;
+  font-size: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.no-stories {
+  text-align: center;
+  padding: 40px;
+  color: #65676b;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #65676b;
+}
+
+@media (max-width: 768px) {
+  .stories-list {
+    gap: 10px;
+  }
+
+  .story-item {
+    flex: 0 0 120px;
+  }
+
+  .story-container {
+    max-width: 100%;
+  }
+}

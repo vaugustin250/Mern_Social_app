@@ -1,0 +1,12 @@
+import express from "express";
+import { getUserProfile, followToggle, getNotifications, markNotifRead, searchUsers, updateUserProfile } from "../controllers/userController.js";
+import auth from "../middleware/auth.js";
+import upload from "../middleware/upload.js";
+const router = express.Router();
+router.get("/search", auth, searchUsers);
+router.get("/notifications", auth, getNotifications);
+router.post("/:id/follow", auth, followToggle);
+router.post("/notifications/:id/read", auth, markNotifRead);
+router.put("/:id", auth, upload.single("profilePic"), updateUserProfile);
+router.get("/:id", auth, getUserProfile);
+export default router;
