@@ -21,3 +21,9 @@ out/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Markdown files (excluding README)
+*.md
+!README.md
+!client/README.md
+!server/README.md
